@@ -7,7 +7,7 @@ A square grid cell, split by one dipping layer line, that reads as an A. This re
 | `symbol.svg`, `symbol-white.svg` | The mark alone |
 | `logo.svg`, `logo-white.svg` | The mark with the name |
 
-The symbol is two hand-written shapes on a 16-unit grid: no traced image and no stock art. The name is outlined from Atkinson Hyperlegible Next (Open Font License).
+The symbol is two simple shapes on a 16-unit grid: no traced image and no stock art. It was drawn by an AI assistant from the owner's brief, and a copyright application may have to say so. The name is outlined from Atkinson Hyperlegible Next (Open Font License).
 
 ## Search for similar marks, 28 December 2026
 

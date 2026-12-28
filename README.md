@@ -1,10 +1,14 @@
-# Arderica
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo-white.svg"><img src="brand/logo.svg" alt="Arderica" height="44"></picture></h1>
 
 Opens reservoir models in 3D, with engineering tools and a Python editor beside them. Reads Eclipse, Intersect and OPM Flow files. Your files stay on your computer.
 
 Named after the place near Susa, Ardericca, where Herodotus described a well that gave asphalt, salt and oil.
 
 **Early version.** The tools match independent calculations, but no petroleum engineer has reviewed them yet. Do not base decisions on them alone.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="brand/screenshot-dark.webp"><img src="brand/screenshot-light.webp" alt="The Norne field in 3D, coloured by oil saturation, with well names, the date slider and the oil rate of well B-1H"></picture>
+
+*Norne field model from [opm-data](https://github.com/OPM/opm-data), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).*
 
 ## Start
 

@@ -1,7 +1,7 @@
 """Builds the website into a folder: the pages, the live demo and the example models.   python site/build.py _site"""
 import base64, pathlib, re, shutil, sys
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(ROOT)); from arderica import page
-URL, REPO = "https://moussamed06.github.io/Arderica/", "https://github.com/moussamed06/Arderica"
+URL, REPO = "https://arderica.vercel.app/", "https://github.com/moussamed06/Arderica"
 NAV = [("index", "Live demo"), ("guide", "How to use"), ("tools", "Tools"), ("data", "Open data"), ("about", "About")]
 def build(out):
     out = pathlib.Path(out); shutil.rmtree(out, ignore_errors=True); (out / "demo").mkdir(parents=True)

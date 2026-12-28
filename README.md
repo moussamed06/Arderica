@@ -2,7 +2,7 @@
 
 Opens reservoir models in 3D, with engineering tools and a Python editor beside them. Reads Eclipse, Intersect and OPM Flow files. Your files stay on your computer.
 
-**[Website and live demo](https://moussamed06.github.io/Arderica/)**: try it in the browser, with a real field.
+**[Website and live demo](https://arderica.vercel.app/)**: try it in the browser, with a real field.
 
 Named after the place near Susa, Ardericca, where Herodotus described a well that gave asphalt, salt and oil.
 
@@ -57,7 +57,7 @@ Sections along a line, local grid refinements, dual porosity, well paths from su
 | `arderica/page.py` | Builds the page |
 | `arderica/web/` | 3D interface, tools panel, file reader |
 | `examples/` | Small copies of two open models, for the example buttons and the demo |
-| `site/` | The website. `python site/build.py _site` builds it; every push to `main` publishes it |
+| `site/` | The website. `python site/build.py _site` builds it; Vercel builds and publishes it after every push to `main` (`vercel.json`) |
 | `tests/` | `python -m unittest discover tests`; `check_reader` compares the reader with XTGeo and resfo |
 
 Test models: [opm-data](https://github.com/OPM/opm-data) (ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Only the small copies in [examples](examples/README.md) are kept here.

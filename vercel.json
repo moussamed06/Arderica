@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "python3 site/build.py _site",
+  "buildCommand": "uv run --no-project --with numpy python site/build.py _site",
   "outputDirectory": "_site"
 }

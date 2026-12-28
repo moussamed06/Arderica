@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arderica"
+description = "Reservoir models in 3D, with engineering tools and Python beside them"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "lasio>=0.31", "resfo>=5", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+simulation = ["opm", "opm-simulators"]
+
+[project.scripts]
+arderica = "arderica.app:main"
+arderica-page = "arderica.page:main"
+
+[tool.setuptools]
+packages = ["arderica"]
+
+[tool.setuptools.package-data]
+arderica = ["web/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "arderica.__version__" }

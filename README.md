@@ -1,1 +1,58 @@
 # Arderica
+
+Opens reservoir models in 3D, with engineering tools and a Python editor beside them. Reads Eclipse, Intersect and OPM Flow files. Your files stay on your computer.
+
+Named after the place near Susa, Ardericca, where Herodotus described a well that gave asphalt, salt and oil.
+
+**Early version.** The tools match independent calculations, but no petroleum engineer has reviewed them yet. Do not base decisions on them alone.
+
+## Start
+
+```
+git clone https://github.com/moussamed06/Arderica
+pip install ./Arderica
+arderica                      # opens in your browser; choose your files there
+arderica path/to/MODEL        # opens a model: MODEL.EGRID, .INIT, .UNRST, .SMSPEC, .UNSMRY
+```
+
+To run simulations too, add OPM Flow: `pip install opm opm-simulators`. Python 3.10 or newer is needed.
+
+## What it does
+
+| Part | What you can do |
+|---|---|
+| **3D** | Colour by any property, slice, filter, play through time, see wells and faults, compare many runs |
+| **Tools** | Net pay from logs, fluid properties, well rate, oil and gas in place, match with history, decline and forecast, water flood, value of the plan |
+| **Python** | Use the open model in code, draw charts, and colour the 3D model by your own numbers with `show(values, "Name")`. "Show as Python" turns any form into code |
+| **OPM Flow** | Run a simulation deck and open the result. Results go to a new folder, never over your files |
+
+## Share a model as one file
+
+```
+arderica-page viewer.html                                     # an empty viewer: open your own files in it
+arderica-page norne.html NORNE_ATW2013 --name "Norne field"   # a page with the model inside
+```
+
+The page needs no installation. The 3D view works offline; Python in the page is loaded from cdn.jsdelivr.net on the first run. OPM Flow and other compiled packages do not run in the page. Values are rounded to about 4 digits, and only some dates and properties are kept (`--steps`, `--props`).
+
+## Safety
+
+Arderica answers only your own computer, and only with the secret token in the address it prints. Code typed in the editor can do anything you can do on that computer, so run only code you trust.
+
+## Not there yet
+
+Sections along a line, local grid refinements, dual porosity, well paths from surveys, flow diagnostics and seismic. The 3D view was tested in Chromium on Linux only. Full comparison with ResInsight and all test results: [docs/design.md](docs/design.md).
+
+## For developers
+
+| File | Job |
+|---|---|
+| `arderica/workbench.py` | Model reader, tools, running code. The same file runs in the browser and on the computer |
+| `arderica/app.py` | The program on your computer |
+| `arderica/page.py` | Builds the page |
+| `arderica/web/` | 3D interface, tools panel, file reader |
+| `tests/` | `python -m unittest discover tests`; `check_reader` compares the reader with XTGeo and resfo |
+
+Test models: [opm-data](https://github.com/OPM/opm-data) (Norne, ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Neither is copied here.
+
+OPM Flow (GPL) is started as a separate program and is not part of this code. The licence of Arderica itself is not decided yet.

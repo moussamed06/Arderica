@@ -48,7 +48,7 @@ async function run(q, needs, put) {
   catch (e) { out.textContent = ''; out.append(draw({ kind: 'error', text: e.message })); say('') } finally { busy = null; for (const b of document.querySelectorAll('.run')) b.disabled = false; if (document.activeElement === $('stop')) ($('pcode').hidden ? $('form').querySelector('.run') : $('go')).focus({ preventScroll: true }); $('stop').hidden = true }
 }
 // ---- drawing results. Everything from Python is text, never markup.
-const INK = ['var(--c1)', 'light-dark(#c2410c,#fb923c)', 'light-dark(#15803d,#4ade80)', 'light-dark(#7e22ce,#d8b4fe)', 'light-dark(#0e7490,#67e8f9)']
+const INK = ['var(--c1)', 'light-dark(#c2410c,#fb923c)', 'light-dark(#15803d,#4ade80)', 'light-dark(#404040,#d4d4d4)', 'light-dark(#0e7490,#67e8f9)']
 const DASH = ['', '9 4', '2 3', '10 3 2 3', '5 3'].map(d => d && `stroke-dasharray="${d}"`)
 function draw(o) {
   if (o.kind === 'text') { const p = el('<pre></pre>'); p.textContent = o.text; return p }

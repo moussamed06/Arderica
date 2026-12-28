@@ -41,7 +41,7 @@ The brand is black, white and grey. Colour in the app always means data.
 | Edges of fields and buttons | `#767676` | `#8a8a8a` |
 | Error | `#b3261e` | `#ff8a80` |
 
-All text pairs have a contrast of at least 6.5 to 1. The data scales (viridis for amounts, blue to orange for change) are not brand colours. Do not use them for buttons or the logo.
+All text pairs have a contrast of at least 6.5 to 1. The data scales (navy to yellow for amounts, blue to orange for change) are not brand colours. Do not use them for buttons or the logo.
 
 ## Typeface
 

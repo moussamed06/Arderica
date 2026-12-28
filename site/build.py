@@ -15,6 +15,7 @@ def build(out):
     logo = re.sub(r'\sfill="[^"]*"|\s(?:width|height)="[^"]*"', "", (ROOT / "brand/logo.svg").read_text(encoding="utf-8")).strip()
     theme = re.search(r'<script id="theme">.*?</script>', app, re.S)[0]; icon = re.search(r'<button id="lights".*?(<svg.*?</svg>)', app)[1]
     def pair(m):   # every picture has a light and a dark version, and some have a taller one for phones
+        if not (HERE / "img" / (re.search(r'src="img/(\w+)', m[0])[1] + "-dark.webp")).exists(): return m[0].replace("<img ", '<img loading="lazy" ')
         out = ""
         for c, e in (("lt", ".webp"), ("dk", "-dark.webp")):
             i = m[0].replace("<img ", f'<img class="{c}" loading="lazy" ').replace(".webp", e); phone = re.search(r'src="img/(\w+)', m[0])[1] + "-phone" + e

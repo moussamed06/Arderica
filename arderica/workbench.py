@@ -101,7 +101,7 @@ class Model:
         for i, a in enumerate(k):
             if a == key and (well is None or w[i] == well): return v[:, k.index("TIME")] / (24 if u[k.index("TIME")] == "HOURS" else 1), v[:, i]
         if default is not None: return v[:, k.index("TIME")], np.full(len(v), float(default))
-        raise KeyError(f"There is no curve {key}{' for well ' + well if well else ''}. Available: {', '.join(sorted({a for a, b in zip(k, w) if well is None or b == well}))}")
+        raise KeyError(f"The model has no curve {key}{' for well ' + well if well else ''}. Check the name: capital letters count. model.wells lists the wells.")
 model = None
 def _need():
     if model is None: raise ValueError("Open a model first.")

@@ -1,0 +1,24 @@
+Arderica: see and study reservoir models, free, in your browser
+Free, open software for petroleum engineers. Opens Eclipse, Intersect and OPM Flow models in 3D, with eight engineering tools and Python. Try the live demo.
+<div class="wrap"><div class="hero"><h1>See inside an oil field, in your browser</h1>
+<p class="big">Arderica opens reservoir models in 3D, with eight engineering tools and Python beside them. It is free, and your files stay on your computer.</p>
+<div class="btns"><a class="btn" href="#demo">Try the live demo</a><a class="btn alt" href="guide.html">How to use it</a></div></div></div>
+<div class="wrap" id="demo"><div class="stage" id="stage"><img src="img/demo.webp" width="1984" height="1240" alt="The Norne oil field as a 3D model in Arderica, coloured by oil saturation, with its wells"><div class="play"><button class="btn" id="begin">Start the demo</button><p>The real app with a real field, Norne. Downloads about 5 MB. On a phone, <a href="demo/?example=norne">open it full screen</a>.</p></div></div>
+<div class="tour" id="tour" role="group" aria-label="Steps of the demo"><button disabled>1. Look</button><button disabled>2. Play time</button><button disabled>3. Find the oil</button><button disabled>4. Open a well</button><button disabled>5. Calculate</button><button disabled>6. Use Python</button></div>
+<p class="say" id="say" role="status">Start the demo, then press the six steps one after another. It takes about two minutes.</p></div>
+<section><div class="wrap"><h2>Eight questions it helps you answer</h2>
+<div class="table"><table><tr><th>Question</th><th>Tool</th><th>What you need</th></tr>
+<tr><td>How much of this rock can produce?</td><td><a href="tools.html#logs">Net pay from logs</a></td><td>A well log (.LAS)</td></tr>
+<tr><td>How does the oil behave under pressure?</td><td><a href="tools.html#fluid">Fluid properties</a></td><td>Nothing</td></tr>
+<tr><td>How fast will the well flow?</td><td><a href="tools.html#rate">Well rate</a></td><td>Nothing</td></tr>
+<tr><td>Where is the oil now?</td><td><a href="tools.html#place">Oil and gas in place</a></td><td>A model</td></tr>
+<tr><td>Can I trust the model?</td><td><a href="tools.html#match">Match with history</a></td><td>A model with recorded history</td></tr>
+<tr><td>What comes next if nothing changes?</td><td><a href="tools.html#decline">Decline and forecast</a></td><td>A model with curves</td></tr>
+<tr><td>What does injected water recover?</td><td><a href="tools.html#flood">Water flood of one layer</a></td><td>Nothing</td></tr>
+<tr><td>Is it worth the money?</td><td><a href="tools.html#value">Value of the plan</a></td><td>A model with curves</td></tr></table></div></div></section>
+<section class="soft"><div class="wrap cols"><div><h2>Install it</h2><p>You need Python 3.10 or newer. Two lines, and Arderica opens in your browser.</p><pre>pip install git+https://github.com/moussamed06/Arderica
+arderica</pre><p><a href="guide.html#install">Step by step</a></p></div>
+<div><h2>Or do not install anything</h2><p>The <a href="demo/">web version</a> opens your own model files too. They are read by your browser and are not sent anywhere.</p><p>What needs the installed version: running simulations, and very large models.</p></div></div></section>
+<section><div class="wrap cols"><div><h3>For students</h3><p>Every tool shows its formula and its limits, and <a href="data.html">open models</a> let you practise on real data.</p></div><div><h3>For engineers</h3><p>Look at a model without a licence, check it against history, and share it as one web page that opens offline.</p></div><div><h3>For programmers</h3><p>Every form can turn itself into Python. Your own numbers can colour the 3D model.</p></div></div></section>
+<section><div class="wrap"><h2>What to know before you rely on it</h2><p>Arderica is an early version. Its tools agree with separate calculations, but no petroleum engineer has reviewed them yet. Seismic, geological modelling, well test analysis and drilling are not part of it. <a href="about.html">How it was checked, and what is missing</a>.</p></div></section>
+<script src="demo.js" type="module"></script>

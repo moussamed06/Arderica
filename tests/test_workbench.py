@@ -1,6 +1,6 @@
 """Checks the numbers of the tools against values made with other software: scipy (gas factor, tubing friction, cash flow)
 and a separate TypeScript version of the same methods (logs, oil, wells, water flood).   python -m unittest discover tests"""
-import json, math, pathlib, shutil, sys, tempfile, unittest
+import gc, gzip, json, math, pathlib, shutil, sys, tempfile, unittest
 import numpy as np
 HERE = pathlib.Path(__file__).parent; sys.path.insert(0, str(HERE.parent)); from arderica import app, page, workbench as w
 R = json.loads((HERE / "reference.json").read_text())
@@ -29,13 +29,32 @@ class Tools(unittest.TestCase):
         t = np.linspace(0, 3000, 200); keep = w.model
         class Fake: field_units = False; curve = lambda s, *a: (t, w.arps(t, 1000., .002, .6))
         w.model = Fake(); w.OUT.clear(); w.decline(); w.model = keep; a = w.OUT[1]["rows"]; self.near(a[0][1], 1000, 1e-3); self.near(a[2][1], .6, 1e-2)
+    def test_decline_after_a_rise(self):
+        t = np.linspace(0, 4000, 400); q = np.where(t < 1000, 1 + t, w.arps(np.maximum(t - 1000, 0), 1000., .002, .6)); keep = w.model   # nearly zero at first, highest near day 1000
+        class Fake: field_units = False; curve = lambda s, k, *a: (t, q * (a != ("dry",)))
+        try:
+            w.model = Fake(); w.OUT.clear(); w.decline(); a = w.OUT[1]["rows"]; self.near(a[0][1], 1000, .02); self.near(a[2][1], .6, .1); self.assertIn("highest rate", w.OUT[2]["text"])
+            with self.assertRaisesRegex(ValueError, "made no oil"): w.decline("dry")
+        finally: w.model = keep
     def test_code(self):
         self.assertEqual(self.ask(code="x = 20\nx + 1")["out"][0]["text"], "21\n"); self.assertEqual(self.ask(code="x")["out"][0]["text"], "20\n")
         self.assertEqual(self.ask(code="a = 1\nb = 1 / 0")["out"][-1]["line"], 2); self.assertFalse(self.ask(code="a = (")["ok"])
         self.assertIn("Open a model first", self.ask(tool="in_place", args={})["out"][0]["text"])
 class Page(unittest.TestCase):
     def test_page_is_complete(self):
-        t = page.page(); self.assertNotIn("/*ECL*/", t); self.assertNotIn("/*PANEL*/", t); self.assertIn("class Model", t); self.assertIn('"in_place"', t)
+        t = page.page(); self.assertNotIn("/*ECL*/", t); self.assertNotIn("/*PANEL*/", t); self.assertIn("class Model", t); self.assertIn('"in_place"', t); self.assertIn("?? 'https".replace(" ", ""), t); self.assertIn('"../examples/"??', page.page(examples="../examples/"))
+class Examples(unittest.TestCase):
+    def test_model_tools_work_on_the_examples(self):
+        keep = w.model
+        try:
+            for n in ("norne", "spe1"):
+                with self.subTest(n), tempfile.TemporaryDirectory() as t:
+                    f = {}
+                    for z in (HERE.parent / "examples" / n).glob("*.gz"): p = pathlib.Path(t) / z.name[:-3]; p.write_bytes(gzip.decompress(z.read_bytes())); f[p.suffix[1:]] = str(p)
+                    self.assertEqual(sorted(f), ["EGRID", "INIT", "SMSPEC", "UNRST", "UNSMRY"]); w.model = w.Model(f)
+                    for g in (w.in_place, w.decline, w.value, *([w.match] if n == "norne" else [])): w.OUT.clear(); g(); self.assertTrue(any(o["kind"] == "table" for o in w.OUT))
+                    w.model = None; gc.collect()   # Windows cannot delete a file that is still open
+        finally: w.model = keep
 class Runs(unittest.TestCase):
     @unittest.skipIf(sys.platform == "win32", "OPM Flow's Python package does not run on Windows, so links are never made there")
     def test_mirror_never_links_results(self):

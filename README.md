@@ -2,6 +2,8 @@
 
 Opens reservoir models in 3D, with engineering tools and a Python editor beside them. Reads Eclipse, Intersect and OPM Flow files. Your files stay on your computer.
 
+**[Website and live demo](https://moussamed06.github.io/Arderica/)**: try it in the browser, with a real field.
+
 Named after the place near Susa, Ardericca, where Herodotus described a well that gave asphalt, salt and oil.
 
 **Early version.** The tools match independent calculations, but no petroleum engineer has reviewed them yet. Do not base decisions on them alone.
@@ -13,13 +15,12 @@ Named after the place near Susa, Ardericca, where Herodotus described a well tha
 ## Start
 
 ```
-git clone https://github.com/moussamed06/Arderica
-pip install ./Arderica
+pip install git+https://github.com/moussamed06/Arderica
 arderica                      # opens in your browser; choose your files there
 arderica path/to/MODEL        # opens a model: MODEL.EGRID, .INIT, .UNRST, .SMSPEC, .UNSMRY
 ```
 
-To run simulations too, add OPM Flow: `pip install opm opm-simulators`. Python 3.10 or newer is needed.
+To run simulations too, add OPM Flow: `pip install opm opm-simulators`. Python 3.10 or newer is needed. No model at hand? The first screen opens Norne or SPE1 for you.
 
 ## What it does
 
@@ -55,10 +56,12 @@ Sections along a line, local grid refinements, dual porosity, well paths from su
 | `arderica/app.py` | The program on your computer |
 | `arderica/page.py` | Builds the page |
 | `arderica/web/` | 3D interface, tools panel, file reader |
+| `examples/` | Small copies of two open models, for the example buttons and the demo |
+| `site/` | The website. `python site/build.py _site` builds it; every push to `main` publishes it |
 | `tests/` | `python -m unittest discover tests`; `check_reader` compares the reader with XTGeo and resfo |
 
-Test models: [opm-data](https://github.com/OPM/opm-data) (Norne, ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Neither is copied here.
+Test models: [opm-data](https://github.com/OPM/opm-data) (ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Only the small copies in [examples](examples/README.md) are kept here.
 
 ## Licence
 
-[Apache-2.0](LICENSE): free to use, change and share, also in companies. OPM Flow has its own licence (GPL); Arderica starts it as a separate program and does not contain it.
+[Apache-2.0](LICENSE): free to use, change and share, also in companies. The model data in `examples/` is under the [Open Database License](examples/README.md) instead. OPM Flow has its own licence (GPL); Arderica starts it as a separate program and does not contain it.

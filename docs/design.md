@@ -143,6 +143,10 @@ The viewer now holds a Python editor and eight tools, all working on the open mo
 
 Not tested: Firefox, Safari, Windows, macOS, NeqSim, and Python inside a claude.ai page. The tools have not been reviewed by a petroleum engineer.
 
+### Website, demo and examples
+
+The website is in `site/`, the demo is the normal web page with the address of `examples/` filled in, and `?example=norne` opens an example by itself. The six demo steps work the controls of the app from outside (`site/demo.js`), so a change to an `id` in `viewer.html` can break them. The example models are our own OPM Flow runs, because opm-data has an open licence and the ready results in opm-tests have none.
+
 ## Version 0.1: one chain on Volve
 
 > logs → net pay → simple grid → OPM Flow → forecast range → economics → report

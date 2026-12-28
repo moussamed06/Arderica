@@ -2,7 +2,7 @@
 
 Opens reservoir models in 3D, with engineering tools and a Python editor beside them. Reads Eclipse, Intersect and OPM Flow files. Your files stay on your computer.
 
-**[Website and live demo](https://arderica.vercel.app/)**: try it in the browser, with a real field.
+**[Website and live demo](https://arderica.site/)**: try it in the browser, with a real field.
 
 Named after the place near Susa, Ardericca, where Herodotus described a well that gave asphalt, salt and oil.
 

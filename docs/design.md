@@ -67,7 +67,7 @@ Python does the project format, methods, workflows, checks and reports. NumPy an
 
 ### Licences
 
-Our code: Apache-2.0 proposed. Tools under GPL (OPM Flow, ResInsight, OpendTect) run as **separate programs** that exchange files; they are neither copied nor bundled. The evidence script imports OPM's Python module directly, so it is a test only: the real adapter must start the separate `flow` program. LGPL libraries (dlisio, XTGeo) are optional installs. A lawyer should confirm this before anything is sold.
+Our code: Apache-2.0. Tools under GPL (OPM Flow, ResInsight, OpendTect) run as **separate programs** that exchange files; they are neither copied nor bundled. The evidence script imports OPM's Python module directly, so it is a test only: the real adapter must start the separate `flow` program. LGPL libraries (dlisio, XTGeo) are optional installs. A lawyer should confirm this before anything is sold.
 
 ## Visualization
 
@@ -189,7 +189,6 @@ The step in 0.4 is the hardest and the biggest gap in the free tools.
 - **Tools change or stop:** versions are pinned and each adapter has its own test.
 - **Upkeep:** each adapter costs time for ever, so few and well tested beats many.
 
-## Decisions for the owner
+## Decision for the owner
 
-1. **Licence:** Apache-2.0 (recommended: free for all, including companies) or GPL (changes that are distributed must stay open).
-2. **Reviewer:** which petroleum engineer checks 0.1.
+Which petroleum engineer reviews version 0.1.

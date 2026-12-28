@@ -55,4 +55,6 @@ Sections along a line, local grid refinements, dual porosity, well paths from su
 
 Test models: [opm-data](https://github.com/OPM/opm-data) (Norne, ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Neither is copied here.
 
-OPM Flow (GPL) is started as a separate program and is not part of this code. The licence of Arderica itself is not decided yet.
+## Licence
+
+[Apache-2.0](LICENSE): free to use, change and share, also in companies. OPM Flow has its own licence (GPL); Arderica starts it as a separate program and does not contain it.

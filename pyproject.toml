@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "arderica"
 description = "Reservoir models in 3D, with engineering tools and Python beside them"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 dynamic = ["version"]
 dependencies = ["numpy>=1.26", "scipy>=1.11", "lasio>=0.31", "resfo>=5", "matplotlib>=3.8"]

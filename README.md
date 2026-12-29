@@ -28,12 +28,13 @@ Mac and Linux, in Terminal:
 curl -LsSf https://arderica.site/install.sh | sh
 ```
 
-Arderica opens in your browser, and an icon starts it next time. The scripts are [install.ps1](site/install.ps1) and [install.sh](site/install.sh). If you already use Python 3.10 or newer:
+Arderica opens in a window of its own, and an icon starts it next time. The scripts are [install.ps1](site/install.ps1) and [install.sh](site/install.sh). If you already use Python 3.10 or newer:
 
 ```
 pip install https://github.com/moussamed06/Arderica/archive/refs/heads/main.zip
 arderica                      # opens in your browser; choose your files there
 arderica path/to/MODEL        # opens a model: MODEL.EGRID, .INIT, .UNRST, .SMSPEC, .UNSMRY
+arderica-window               # its own window instead of a browser tab. Windows and Mac: pip install "pywebview>=6.2" first
 ```
 
 To run simulations you need OPM Flow. The one-line install adds it on Linux with an Intel or AMD processor; with pip, run `pip install opm opm-simulators` there. For Mac and Windows there is no ready-made version, so you need the OPM Flow program itself. No model at hand? The first screen opens Norne or SPE1 for you.
@@ -70,11 +71,12 @@ Sections along a line, local grid refinements, dual porosity, well paths from su
 |---|---|
 | `arderica/workbench.py` | Model reader, tools, running code. The same file runs in the browser and on the computer |
 | `arderica/app.py` | The program on your computer |
+| `arderica/window.py` | The same program in a window of its own |
 | `arderica/page.py` | Builds the page |
 | `arderica/web/` | 3D interface, tools panel, file reader |
 | `examples/` | Small copies of two open models, for the example buttons and the demo |
 | `site/` | The website. `python site/build.py _site` builds it; Vercel builds and publishes it after every push to `main` (`vercel.json`) |
-| `tests/` | `python -m unittest discover tests`; `check_reader` compares the reader with XTGeo and resfo |
+| `tests/` | `python -m unittest discover tests`; `check_reader` compares the reader with XTGeo and resfo; `check_window.py` opens a real window on Windows or Mac |
 
 Test models: [opm-data](https://github.com/OPM/opm-data) (ODbL) and [xtgeo-testdata](https://github.com/equinor/xtgeo-testdata). Only the small copies in [examples](examples/README.md) are kept here.
 

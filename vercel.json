@@ -3,5 +3,25 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "uv run --no-project --with numpy python site/build.py _site",
-  "outputDirectory": "_site"
+  "outputDirectory": "_site",
+  "headers": [
+    {
+      "source": "/install.ps1",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/install.sh",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
 }

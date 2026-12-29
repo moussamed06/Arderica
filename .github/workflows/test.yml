@@ -16,3 +16,29 @@ jobs:
       - run: pip install .
       - run: python -m unittest discover tests
       - run: arderica-page viewer.html
+  install:   # the one-line installers of the website, twice: a first install and an update
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      ARDERICA_NO_START: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $env:ARDERICA_FROM = ([Uri](Get-Location).Path).AbsoluteUri
+          foreach ($i in 1, 2) { Get-Content -Raw site/install.ps1 | Invoke-Expression }
+          if (-not (Test-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Arderica.lnk'))) { throw 'no icon' }
+          $p = foreach ($i in 1, 2) { Start-Process "$env:LOCALAPPDATA\Arderica\Arderica.cmd" -ArgumentList '--no-browser' -PassThru; Start-Sleep 15 }
+          foreach ($port in 8765, 8766) { try { $c = (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$port/").StatusCode } catch { $c = [int]$_.Exception.Response.StatusCode }; "port $port answers $c"; if (-not $c) { throw "no answer on $port" } }
+          & "$env:USERPROFILE\.local\bin\arderica-page.exe" viewer.html
+      - if: runner.os != 'Windows'
+        run: |
+          export ARDERICA_FROM="file://$PWD"
+          sh site/install.sh && sh site/install.sh
+          for i in 1 2; do "$HOME/.local/share/arderica/start" --no-browser & sleep 10; done
+          for port in 8765 8766; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true); echo "port $port answers $code"; [ "$code" != 000 ]; done
+          "$HOME/.local/bin/arderica-page" viewer.html

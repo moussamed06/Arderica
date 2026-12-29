@@ -14,13 +14,29 @@ Named after the place near Susa, Ardericca, where Herodotus described a well tha
 
 ## Start
 
+One line installs it, or updates it. You do not need Python or Git.
+
+Windows, in PowerShell:
+
 ```
-pip install git+https://github.com/moussamed06/Arderica
+irm https://arderica.site/install.ps1 | iex
+```
+
+Mac and Linux, in Terminal:
+
+```
+curl -LsSf https://arderica.site/install.sh | sh
+```
+
+Arderica opens in your browser, and an icon starts it next time. The scripts are [install.ps1](site/install.ps1) and [install.sh](site/install.sh). If you already use Python 3.10 or newer:
+
+```
+pip install https://github.com/moussamed06/Arderica/archive/refs/heads/main.zip
 arderica                      # opens in your browser; choose your files there
 arderica path/to/MODEL        # opens a model: MODEL.EGRID, .INIT, .UNRST, .SMSPEC, .UNSMRY
 ```
 
-To run simulations too, add OPM Flow: `pip install opm opm-simulators`. Python 3.10 or newer is needed. No model at hand? The first screen opens Norne or SPE1 for you.
+To run simulations you need OPM Flow. The one-line install adds it on Linux with an Intel or AMD processor; with pip, run `pip install opm opm-simulators` there. For Mac and Windows there is no ready-made version, so you need the OPM Flow program itself. No model at hand? The first screen opens Norne or SPE1 for you.
 
 ## What it does
 

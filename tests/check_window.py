@@ -10,14 +10,17 @@ def ask(w, js, want=lambda v: v, wait=60):
         if want(v): return v
         time.sleep(.5)
     raise SystemExit(f"no answer to: {js} (last: {v!r})")
+def picture():
+    shot = str(pathlib.Path("window.png").resolve())
+    if sys.platform == "darwin": subprocess.run(["screencapture", "-x", shot])
+    else: subprocess.run(["powershell", "-NoProfile", "-Command", "Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.SystemInformation]::VirtualScreen;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$i.Save('" + shot + "')"])
 def use(w):
     try:
         w.events.loaded.wait(60)
-        seen["model"] = ask(w, "typeof M!=='undefined'&&M?M.name+', '+M.steps.length+' dates':''"); seen["webgl2"] = ask(w, "String(!!document.createElement('canvas').getContext('webgl2'))")
-        seen["python"] = ask(w, "(()=>{if(!window._r){window._r='';fetch('/api/run',{method:'POST',headers:{'X-Token':LOCAL.token},body:'{}'}).then(r=>r.text()).then(t=>window._r='answered '+t.length)}return window._r})()", lambda v: v and "answered" in v)
-        time.sleep(3); shot = str(pathlib.Path("window.png").resolve())
-        if sys.platform == "darwin": subprocess.run(["screencapture", "-x", shot])
-        else: subprocess.run(["powershell", "-NoProfile", "-Command", "Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.SystemInformation]::VirtualScreen;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$i.Save('" + shot + "')"])
+        time.sleep(8); picture(); seen["webgl2"] = ask(w, "String(!!document.createElement('canvas').getContext('webgl2'))")
+        seen["page"] = w.evaluate_js("document.body.innerText.slice(0,160)")
+        seen["model"] = ask(w, "viewer.s.M?viewer.s.M.name+', '+viewer.s.M.steps.length+' dates':''", wait=30)
+        seen["python"] = ask(w, "(()=>{if(!window._r){window._r='';fetch('/api/run',{method:'POST',headers:{'X-Token':LOCAL.token},body:JSON.stringify({code:'print(6*7)'})}).then(r=>r.text()).then(t=>window._r='answered '+t)}return window._r})()", lambda v: v and "42" in v)
         if sys.platform == "darwin":   # on Windows, saving opens a dialog
             down = pathlib.Path.home() / "Downloads"; before = set(down.glob("*.png")); ask(w, "(document.getElementById('png').click(),'clicked')"); time.sleep(5); seen["saved picture"] = [p.name for p in set(down.glob("*.png")) - before]
         seen["ok"] = not (sys.platform == "darwin" and not seen["saved picture"])

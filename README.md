@@ -36,7 +36,7 @@ arderica                      # opens in your browser; choose your files there
 arderica path/to/MODEL        # opens a model: MODEL.EGRID, .INIT, .UNRST, .SMSPEC, .UNSMRY
 ```
 
-To run simulations you need OPM Flow. The one-line install adds it on Linux and Mac where it is available; with pip, run `pip install opm opm-simulators`. No model at hand? The first screen opens Norne or SPE1 for you.
+To run simulations you need OPM Flow. The one-line install adds it on Linux with an Intel or AMD processor; with pip, run `pip install opm opm-simulators` there. For Mac and Windows there is no ready-made version, so you need the OPM Flow program itself. No model at hand? The first screen opens Norne or SPE1 for you.
 
 ## What it does
 

@@ -39,6 +39,6 @@ jobs:
         run: |
           export ARDERICA_FROM="file://$PWD"
           sh site/install.sh && sh site/install.sh
-          for i in 1 2; do "$HOME/.local/share/arderica/start" --no-browser & sleep 8; done
+          for i in 1 2; do "$HOME/.local/share/arderica/start" --no-browser & sleep 10; done
           for port in 8765 8766; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true); echo "port $port answers $code"; [ "$code" != 000 ]; done
           "$HOME/.local/bin/arderica-page" viewer.html

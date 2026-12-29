@@ -1,0 +1,29 @@
+"""Opens a real Arderica window with a model, uses it, takes a picture and closes it. Windows and Mac: python tests/check_window.py"""
+import gzip, pathlib, subprocess, sys, tempfile, time
+from arderica import window
+HERE = pathlib.Path(__file__).resolve().parent; seen = {}
+def ask(w, js, want=lambda v: v, wait=60):
+    end = time.time() + wait; v = None
+    while time.time() < end:
+        try: v = w.evaluate_js(js)
+        except Exception as e: v = None; seen["last error"] = str(e)
+        if want(v): return v
+        time.sleep(.5)
+    raise SystemExit(f"no answer to: {js} (last: {v!r})")
+def use(w):
+    try:
+        w.events.loaded.wait(60)
+        seen["model"] = ask(w, "typeof M!=='undefined'&&M?M.name+', '+M.steps.length+' dates':''"); seen["webgl2"] = ask(w, "String(!!document.createElement('canvas').getContext('webgl2'))")
+        seen["python"] = ask(w, "(()=>{if(!window._r){window._r='';fetch('/api/run',{method:'POST',headers:{'X-Token':LOCAL.token},body:'{}'}).then(r=>r.text()).then(t=>window._r='answered '+t.length)}return window._r})()", lambda v: v and "answered" in v)
+        time.sleep(3); shot = str(pathlib.Path("window.png").resolve())
+        if sys.platform == "darwin": subprocess.run(["screencapture", "-x", shot])
+        else: subprocess.run(["powershell", "-NoProfile", "-Command", "Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.SystemInformation]::VirtualScreen;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$i.Save('" + shot + "')"])
+        if sys.platform == "darwin":   # on Windows, saving opens a dialog
+            down = pathlib.Path.home() / "Downloads"; before = set(down.glob("*.png")); ask(w, "(document.getElementById('png').click(),'clicked')"); time.sleep(5); seen["saved picture"] = [p.name for p in set(down.glob("*.png")) - before]
+        seen["ok"] = not (sys.platform == "darwin" and not seen["saved picture"])
+    except BaseException as e: seen["error"] = repr(e)
+    finally: w.destroy()
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+    for f in (HERE.parent / "examples/spe1").glob("*.gz"): (pathlib.Path(d) / f.stem).write_bytes(gzip.decompress(f.read_bytes()))
+    window.main([str(pathlib.Path(d) / "SPE1")], use)
+print(seen); sys.exit(not seen.get("ok"))

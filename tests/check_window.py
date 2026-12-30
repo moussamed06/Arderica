@@ -23,7 +23,7 @@ def use(w):
         seen["python"] = ask(w, "(()=>{if(!window._r){window._r='';fetch('/api/run',{method:'POST',headers:{'X-Token':LOCAL.token},body:JSON.stringify({code:'print(6*7)'})}).then(r=>r.text()).then(t=>window._r='answered '+t)}return window._r})()", lambda v: v and "42" in v)
         seen["3D"] = json.loads(ask(w, (HERE / "gl_probe.js").read_text(encoding="utf-8")))
         pathlib.Path("window-3d.png").write_bytes(base64.b64decode(w.evaluate_js("window._png").split(",")[1]))
-        seen["ok"] = seen["3D"]["colours"] > 50   # an empty 3D view has only its background and the text
+        seen["ok"] = seen["3D"]["colours"] > 50   # an empty 3D view has only its background and the text. GitHub's Macs draw 3D but Apple's web view does not show it there, so look at window-3d.png
     except BaseException as e: seen["error"] = repr(e)
     finally: w.destroy()
 def late(): print('stopped after 4 minutes', seen, flush=True); os._exit(1)

@@ -47,7 +47,7 @@ jobs:
           else for i in 1 2; do xvfb-run -a "$HOME/.local/share/arderica/start" & sleep 10; done; fi
           for port in 8765 8766; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true); echo "port $port answers $code"; [ "$code" != 000 ]; done
           "$HOME/.local/bin/arderica-page" viewer.html
-          if [ "$(uname)" = Darwin ]; then pkill -f arderica-window || true; "$HOME/.local/share/uv/tools/arderica/bin/python" tests/check_window.py; fi
+          if [ "$(uname)" = Darwin ]; then pkill -f arderica-window || true; "$HOME/.local/share/uv/tools/arderica/bin/python" tests/check_window.py; "$HOME/.local/share/uv/tools/arderica/bin/python" tests/mac_try.py; fi
       - if: always() && runner.os != 'Linux'
         uses: actions/upload-artifact@v4
         with:

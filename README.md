@@ -28,7 +28,7 @@ Mac and Linux, in Terminal:
 curl -LsSf https://arderica.site/install.sh | sh
 ```
 
-Arderica opens in a window of its own, and an icon starts it next time. The scripts are [install.ps1](site/install.ps1) and [install.sh](site/install.sh). If you already use Python 3.10 or newer:
+Arderica opens in a window of its own on Windows and Linux, and in a browser tab on a Mac, where nobody has checked yet that the window shows the 3D model. An icon starts it next time. The scripts are [install.ps1](site/install.ps1) and [install.sh](site/install.sh). If you already use Python 3.10 or newer:
 
 ```
 pip install https://github.com/moussamed06/Arderica/archive/refs/heads/main.zip

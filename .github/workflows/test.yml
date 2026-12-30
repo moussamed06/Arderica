@@ -43,11 +43,15 @@ jobs:
         run: |
           export ARDERICA_FROM="file://$PWD"
           sh site/install.sh && sh site/install.sh
-          if [ "$(uname)" = Darwin ]; then for i in 1 2; do open -n "$HOME/Applications/Arderica.app"; sleep 10; done
+          if [ "$(uname)" = Darwin ]; then for i in 1 2; do "$HOME/Desktop/Arderica.command" & sleep 10; done
           else for i in 1 2; do xvfb-run -a "$HOME/.local/share/arderica/start" & sleep 10; done; fi
           for port in 8765 8766; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true); echo "port $port answers $code"; [ "$code" != 000 ]; done
           "$HOME/.local/bin/arderica-page" viewer.html
-          if [ "$(uname)" = Darwin ]; then pkill -f arderica-window || true; "$HOME/.local/share/uv/tools/arderica/bin/python" tests/check_window.py; fi
+          if [ "$(uname)" = Darwin ]; then   # the window, which is not the usual way on a Mac yet
+            pkill -f arderica-window || true; sleep 2; ARDERICA_MAC_WINDOW=1 sh site/install.sh; open -n "$HOME/Applications/Arderica.app"; sleep 10
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/ || true); echo "window answers $code"; [ "$code" != 000 ]; pkill -f arderica-window || true
+            "$HOME/.local/share/uv/tools/arderica/bin/python" tests/check_window.py
+          fi
       - if: always() && runner.os != 'Linux'
         uses: actions/upload-artifact@v4
         with:

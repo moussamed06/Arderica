@@ -8,6 +8,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +23,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     env:
       ARDERICA_NO_START: "1"
     steps:
@@ -32,13 +34,26 @@ jobs:
           $env:ARDERICA_FROM = ([Uri](Get-Location).Path).AbsoluteUri
           foreach ($i in 1, 2) { Get-Content -Raw site/install.ps1 | Invoke-Expression }
           if (-not (Test-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Arderica.lnk'))) { throw 'no icon' }
-          $p = foreach ($i in 1, 2) { Start-Process "$env:LOCALAPPDATA\Arderica\Arderica.cmd" -ArgumentList '--no-browser' -PassThru; Start-Sleep 15 }
+          foreach ($i in 1, 2) { Start-Process "$env:USERPROFILE\.local\bin\arderica-window.exe"; Start-Sleep 12 }
           foreach ($port in 8765, 8766) { try { $c = (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$port/").StatusCode } catch { $c = [int]$_.Exception.Response.StatusCode }; "port $port answers $c"; if (-not $c) { throw "no answer on $port" } }
           & "$env:USERPROFILE\.local\bin\arderica-page.exe" viewer.html
+          Get-Process arderica-window, pythonw -ErrorAction SilentlyContinue | Stop-Process
+          & "$(& "$env:USERPROFILE\.local\bin\uv.exe" tool dir)\arderica\Scripts\python.exe" tests/check_window.py; if ($LASTEXITCODE) { throw 'the window failed' }
       - if: runner.os != 'Windows'
         run: |
           export ARDERICA_FROM="file://$PWD"
           sh site/install.sh && sh site/install.sh
-          for i in 1 2; do "$HOME/.local/share/arderica/start" --no-browser & sleep 10; done
+          if [ "$(uname)" = Darwin ]; then for i in 1 2; do "$HOME/Desktop/Arderica.command" & sleep 10; done
+          else for i in 1 2; do xvfb-run -a "$HOME/.local/share/arderica/start" & sleep 10; done; fi
           for port in 8765 8766; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/" || true); echo "port $port answers $code"; [ "$code" != 000 ]; done
           "$HOME/.local/bin/arderica-page" viewer.html
+          if [ "$(uname)" = Darwin ]; then   # the window, which is not the usual way on a Mac yet
+            pkill -f arderica-window || true; sleep 2; ARDERICA_MAC_WINDOW=1 sh site/install.sh; open -n "$HOME/Applications/Arderica.app"; sleep 10
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/ || true); echo "window answers $code"; [ "$code" != 000 ]; pkill -f arderica-window || true
+            "$HOME/.local/share/uv/tools/arderica/bin/python" tests/check_window.py
+          fi
+      - if: always() && runner.os != 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-${{ matrix.os }}
+          path: window*.png

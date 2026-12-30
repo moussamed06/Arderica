@@ -14,10 +14,14 @@ dependencies = ["numpy>=1.26", "scipy>=1.11", "lasio>=0.31", "resfo>=5", "matplo
 
 [project.optional-dependencies]
 simulation = ["opm", "opm-simulators"]
+window = ["pywebview>=6.2; sys_platform == 'win32' or sys_platform == 'darwin'"]
 
 [project.scripts]
 arderica = "arderica.app:main"
 arderica-page = "arderica.page:main"
+
+[project.gui-scripts]
+arderica-window = "arderica.window:main"
 
 [tool.setuptools]
 packages = ["arderica"]
